@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1419">
+    <title>GLOBAL BUSINESS PAY - Account Access</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .login-container {
+            background: #1a1f2e;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.5);
+            border: 1px solid #2d333f;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .login-header h1 {
+            color: #12a9d0;
+            font-size: 25px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            color: #848e9c;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .external-notice {
+            background: rgba(18,169,208,.08);
+            border: 1px solid rgba(18,169,208,.3);
+            color: #b8dce7;
+            padding: 13px;
+            border-radius: 5px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .login-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg,#0799c5,#12b5d5);
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(18,169,208,.3);
+        }
+
+        .destination {
+            margin-top: 18px;
+            text-align: center;
+            color: #848e9c;
+            font-size: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 12px;
+        }
+
+        @media(max-width:480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+
+            .login-header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-container">
+
+            <div class="login-header">
+
+                <div class="brand-logo">
+                    <img
+                        src="global-business-pay-logo.jpg"
+                        alt="GLOBAL BUSINESS PAY - Makes Life Easy"
+                    >
+                </div>
+
+                <h1>Account Access</h1>
+
+                <p>
+                    Continue to the external account service.
+                </p>
+
+            </div>
+
+            <div class="external-notice">
+                You are about to visit an external website.
+                Please verify the destination before proceeding.
+                This page does not collect or transmit account details.
+            </div>
+
+            <a
+                class="login-btn"
+                href="https://transaction-com.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Access Account
+            </a>
+
+            <div class="destination">
+                External destination:<br>
+                https://transaction-com.vercel.app/
+            </div>
+
+            <div class="footer">
+                GLOBAL BUSINESS PAY
+                <br>
+                Makes Life Easy
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
