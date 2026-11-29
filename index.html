@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>GLOBAL BUSINESS PAY - Account Access</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f7f7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+    color: #343a40;
+}
+
+/* LOGO INTRO SCREEN */
+#splash {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity .6s ease, visibility .6s ease;
+}
+
+#splash img {
+    width: 85%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+    animation: logoAppear 1s ease;
+}
+
+#splash.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes logoAppear {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 600px;
+}
+
+.login-container {
+    background: #ffffff;
+    padding: 45px;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.10);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.brand-logo img {
+    width: 100%;
+    max-width: 330px;
+    height: auto;
+    object-fit: contain;
+}
+
+.login-header h1 {
+    color: #30343b;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: #9299a3;
+    font-size: 14px;
+}
+
+.demo-notice {
+    background: #fff8e8;
+    border: 1px solid #f1d9a5;
+    border-radius: 9px;
+    padding: 12px;
+    color: #795b20;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 67px;
+    padding: 12px 18px;
+    border: 1px solid #d8d8d8;
+    border-radius: 17px;
+    background: #fff;
+    color: #424852;
+    font-size: 16px;
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input::placeholder {
+    color: #a2a5aa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2864e8;
+    box-shadow: 0 0 0 3px rgba(40,100,232,.08);
+}
+
+.amount-wrapper {
+    position: relative;
+}
+
+.amount-wrapper .currency {
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b929c;
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.amount-wrapper input {
+    padding-left: 43px;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 7px;
+    color: #9299a3;
+    font-size: 11px;
+}
+
+.login-btn {
+    width: 100%;
+    height: 70px;
+    background: #2864e8;
+    color: white;
+    border: none;
+    border-radius: 17px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    background: #1854d5;
+    box-shadow: 0 7px 18px rgba(40,100,232,.2);
+}
+
+.login-btn:active {
+    transform: scale(.99);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 40px 0 25px;
+    color: #888;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    background: #e1e1e1;
+    flex: 1;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #9299a3;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media(max-width:480px) {
+    .login-container {
+        padding: 30px 22px;
+        border-radius: 22px;
+    }
+
+    .brand-logo img {
+        max-width: 290px;
+    }
+
+    .login-header h1 {
+        font-size: 23px;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 62px;
+        font-size: 15px;
+    }
+
+    .login-btn {
+        height: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGO SPLASH SCREEN -->
+<div id="splash">
+    <img src="1000658916.jpg"
+         alt="GLOBAL BUSINESS PAY Logo">
+</div>
+
+<div class="login-wrapper">
+<div class="login-container">
+
+    <div class="login-header">
+
+        <div class="brand-logo">
+            <img src="1000658916.jpg"
+                 alt="GLOBAL BUSINESS PAY">
+        </div>
+
+        <h1>Account Access</h1>
+        <p>Welcome to GLOBAL BUSINESS PAY</p>
+
+    </div>
+
+    <div class="demo-notice">
+        DEMONSTRATION INTERFACE — This is not an official
+        payment or account-verification service.
+        Information entered is not stored or transmitted.
+    </div>
+
+    <form id="accessForm">
+
+        <!-- EMAIL -->
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email address"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+        <!-- ACCOUNT NUMBER -->
+        <div class="form-group">
+            <label for="accountNumber">Account Number *</label>
+
+            <input
+                type="text"
+                id="accountNumber"
+                placeholder="Enter 10-digit account number"
+                inputmode="numeric"
+                pattern="[0-9]{10}"
+                minlength="10"
+                maxlength="10"
+                autocomplete="off"
+                title="Account number must contain exactly 10 digits"
+                required
+            >
+
+            <small class="field-hint">
+                Exactly 10 numerical digits.
+            </small>
+        </div>
+
+        <!-- AMOUNT -->
+        <div class="form-group">
+            <label for="amount">Amount (USD) *</label>
+
+            <div class="amount-wrapper">
+                <span class="currency">$</span>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    max="100000.00"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <small class="field-hint">
+                Maximum permitted demonstration amount:
+                $100,000.00 USD.
+            </small>
+        </div>
+
+        <!-- CRYPTO SELECTION -->
+        <div class="form-group">
+            <label for="crypto">Select Cryptocurrency *</label>
+
+            <select id="crypto" required>
+                <option value="" selected disabled>
+                    Select cryptocurrency
+                </option>
+
+                <option value="USDT TRC20">
+                    USDT TRC20
+                </option>
+
+                <option value="USDT ERC20">
+                    USDT ERC20
+                </option>
+
+                <option value="USDT BEP20">
+                    USDT BEP20
+                </option>
+
+                <option value="BTC">
+                    BTC
+                </option>
+            </select>
+        </div>
+
+        <!-- ACCESS BUTTON -->
+        <button type="submit" class="login-btn">
+            ↪ Access Account
+        </button>
+
+    </form>
+
+    <div class="divider">
+        GLOBAL BUSINESS PAY
+    </div>
+
+    <div class="footer">
+        MAKES LIFE EASY
+        <br>
+        Demonstration interface
+        <br>
+        External destination:
+        transaction-com.vercel.app
+    </div>
+
+</div>
+</div>
+
+<script>
+
+/* LOGO INTRO */
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        document.getElementById("splash")
+            .classList.add("hide");
+    }, 1800);
+});
+
+/* FORM VALIDATION */
+const accessForm = document.getElementById("accessForm");
+
+accessForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const accountNumber =
+        document.getElementById("accountNumber").value;
+
+    const amount =
+        Number(document.getElementById("amount").value);
+
+    const email =
+        document.getElementById("email").value;
+
+    const crypto =
+        document.getElementById("crypto").value;
+
+    if (!/^[0-9]{10}$/.test(accountNumber)) {
+        alert("Account number must contain exactly 10 digits.");
+        return;
+    }
+
+    if (!email || !crypto) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    if (!Number.isFinite(amount) ||
+        amount < 0.01 ||
+        amount > 100000) {
+
+        alert("Amount must be between $0.01 and $100,000.00 USD.");
+        return;
+    }
+
+    /*
+       Demonstration only:
+       No account information, amount or cryptocurrency
+       selection is stored or transmitted.
+    */
+
+    window.location.href =
+        "https://transaction-com.vercel.app/";
+
+});
+
+</script>
+
+</body>
+</html>
